@@ -23,6 +23,10 @@
         Nivel actual: {{ etiquetaNivel(perfil()!.nivelActual!) }}
       </span>
     }
+    <span class="badge mt-1 ms-1" [class]="claseEstado(perfil()!.estado)">{{ perfil()!.estado }}</span>
+    @if (perfil()!.motivoAlerta) {
+      <p class="small text-danger mt-2 mb-0">Motivo: {{ perfil()!.motivoAlerta }}</p>
+    }
   </div>
 
   @if (perfil()!.cantidadEvaluaciones === 0) {

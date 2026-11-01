@@ -241,14 +241,15 @@ public class DocenteQueryRepository(AppDbContext dbContext) : IDocenteQueryRepos
             ultimaRecomendacion?.Retroalimentacion,
             decisionesSistema,
             evolucionPuntajes,
-            historial);
+            historial,
+            rendimiento.Estado,
+            rendimiento.MotivoAlerta);
     }
 
     private const string EstadoSinEvaluar = "Sin evaluar";
     private const string EstadoRequiereApoyo = "Requiere apoyo";
     private const string EstadoBuenProgreso = "Buen progreso";
     private const string EstadoEnProgreso = "En progreso";
-    private const double DiasInactividadAlerta = 7;
     private const double AvancePorcentajeBuenProgreso = 66;
 
     private sealed record RendimientoInterno(
@@ -325,7 +326,7 @@ public class DocenteQueryRepository(AppDbContext dbContext) : IDocenteQueryRepos
             .Max();
 
         var (estado, motivo) = DeterminarEstado(
-            evaluacionesDelAlumno.Count, fallosConsecutivosUltima, ultimoPuntaje, ultimaActividad,
+            evaluacionesDelAlumno.Count, fallosConsecutivosUltima, ultimoPuntaje,
             nivelActual, nivelInicial, porcentajeAvance);
 
         return new RendimientoInterno(
@@ -334,7 +335,7 @@ public class DocenteQueryRepository(AppDbContext dbContext) : IDocenteQueryRepos
     }
 
     private static (string Estado, string? Motivo) DeterminarEstado(
-        int cantidadEvaluaciones, int fallosConsecutivosUltima, int? ultimoPuntaje, DateTime? ultimaActividad,
+        int cantidadEvaluaciones, int fallosConsecutivosUltima, int? ultimoPuntaje,
         NivelDesempeno? nivelActual, NivelDesempeno? nivelInicial, double porcentajeAvance)
     {
         if (cantidadEvaluaciones == 0)
@@ -345,13 +346,6 @@ public class DocenteQueryRepository(AppDbContext dbContext) : IDocenteQueryRepos
 
         if (ultimoPuntaje is int puntaje && puntaje < ProgresoTemaService.PuntajeAprobacionNivel)
             return (EstadoRequiereApoyo, $"Bajo desempeño en su última evaluación ({puntaje}/100)");
-
-        if (ultimaActividad is DateTime fecha)
-        {
-            var diasInactivo = (DateTime.UtcNow - fecha).TotalDays;
-            if (diasInactivo >= DiasInactividadAlerta)
-                return (EstadoRequiereApoyo, $"Sin actividad hace {(int)diasInactivo} días");
-        }
 
         if (nivelActual is not null && nivelActual != NivelDesempeno.Avanzado
             && nivelActual == nivelInicial && porcentajeAvance < 50)

@@ -25,4 +25,6 @@ public record PerfilRendimientoAlumnoDto(
     string? RecomendacionActual,
     List<DecisionSistemaDto> DecisionesSistema,
     List<PuntoEvolucionDto> EvolucionPuntajes,
-    List<ResultadoHistoricoDto> Historial);
+    List<ResultadoHistoricoDto> Historial,
+    string Estado,
+    string? MotivoAlerta);

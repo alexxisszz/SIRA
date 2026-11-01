@@ -126,6 +126,8 @@ export interface PerfilAlumno {
   decisionesSistema: DecisionSistema[];
   evolucionPuntajes: PuntoEvolucion[];
   historial: ResultadoHistorico[];
+  estado: EstadoAlumno;
+  motivoAlerta: string | null;
 }
 
 export type TipoEvaluacionFicha = 'Pretest' | 'Postest';

@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DocenteService } from '../services/docente.service';
 import { EstadoSubtema, PerfilAlumno } from '../models/docente.model';
 import { NivelDesempeno } from '../../alumno/models/recomendacion.model';
-import { CLASE_ESTADO_SUBTEMA, CLASE_NIVEL, ETIQUETA_NIVEL } from '../../../shared/utils/nivel.util';
+import { CLASE_ESTADO, CLASE_ESTADO_SUBTEMA, CLASE_NIVEL, ETIQUETA_NIVEL } from '../../../shared/utils/nivel.util';
 import { convertirAVigesimal } from '../../../shared/utils/calificacion.util';
 
 @Component({
@@ -42,6 +42,10 @@ export class AlumnoDetalle {
 
   claseNivel(nivel: NivelDesempeno): string {
     return CLASE_NIVEL[nivel];
+  }
+
+  claseEstado(estado: string): string {
+    return CLASE_ESTADO[estado];
   }
 
   claseEstadoSubtema(estado: EstadoSubtema): string {
