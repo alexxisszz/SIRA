@@ -8,6 +8,7 @@ export interface PerfilAlumno {
   nombres: string;
   apellidos: string;
   grado: string;
+  grupo: 'Experimental' | 'Control';
 }
 
 export interface ResumenProgreso {

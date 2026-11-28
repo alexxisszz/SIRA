@@ -3,6 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { concatMap, from, toArray } from 'rxjs';
 import { EvaluacionService } from '../services/evaluacion.service';
+import { AlumnoService } from '../services/alumno.service';
 import { Pregunta, TipoEvaluacion } from '../models/evaluacion.model';
 import { NivelDesempeno } from '../models/recomendacion.model';
 import { ETIQUETA_NIVEL } from '../../../shared/utils/nivel.util';
@@ -17,11 +18,13 @@ export class Evaluacion {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly evaluacionService = inject(EvaluacionService);
+  private readonly alumnoService = inject(AlumnoService);
 
   private readonly temaId = this.route.snapshot.paramMap.get('temaId')!;
   private readonly tipo = this.leerTipoDeQueryParams();
   private readonly nivel = this.leerNivelDeQueryParams();
   private evaluacionId = '';
+  private esGrupoControl = false;
 
   protected readonly preguntas = signal<Pregunta[]>([]);
   protected readonly respuestas = signal<Record<string, string>>({});
@@ -46,6 +49,10 @@ export class Evaluacion {
   });
 
   constructor() {
+    this.alumnoService.obtenerMiPerfil().subscribe({
+      next: (perfil) => (this.esGrupoControl = perfil.grupo === 'Control'),
+    });
+
     this.evaluacionService
       .iniciar(this.temaId, this.tipo, this.nivel)
       .pipe(concatMap((evaluacion) => {
@@ -105,7 +112,11 @@ export class Evaluacion {
         concatMap(() => this.evaluacionService.finalizar(this.evaluacionId)),
       )
       .subscribe({
-        next: ({ recomendacionId }) => this.router.navigate(['/recomendaciones', recomendacionId]),
+        next: ({ recomendacionId }) =>
+          // El grupo de control no usa el sistema: no ve recomendaciones, vuelve al tema.
+          this.esGrupoControl
+            ? this.router.navigate(['/temas', this.temaId])
+            : this.router.navigate(['/recomendaciones', recomendacionId]),
         error: () => {
           this.error.set(true);
           this.enviando.set(false);

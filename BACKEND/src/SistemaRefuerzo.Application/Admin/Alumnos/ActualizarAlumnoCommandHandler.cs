@@ -15,6 +15,7 @@ public class ActualizarAlumnoCommandHandler(
             ?? throw new NotFoundException(nameof(Alumno), request.AlumnoId);
 
         alumno.ActualizarDatos(request.Nombres, request.Apellidos, request.Grado);
+        alumno.CambiarGrupo(request.Grupo);
 
         await unitOfWork.GuardarCambiosAsync(cancellationToken);
     }

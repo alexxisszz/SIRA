@@ -13,6 +13,6 @@ public class ObtenerMiPerfilQueryHandler(IUsuarioRepository usuarioRepository)
         var alumno = await usuarioRepository.ObtenerAlumnoPorUsuarioIdAsync(request.UsuarioId, cancellationToken)
             ?? throw new NotFoundException(nameof(Alumno), request.UsuarioId);
 
-        return new PerfilAlumnoDto(alumno.Nombres, alumno.Apellidos, alumno.Grado);
+        return new PerfilAlumnoDto(alumno.Nombres, alumno.Apellidos, alumno.Grado, alumno.Grupo.ToString());
     }
 }

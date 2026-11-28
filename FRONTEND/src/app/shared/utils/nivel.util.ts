@@ -25,6 +25,7 @@ export const CLASE_ESTADO: Record<string, string> = {
   'En progreso': 'text-bg-info',
   'Requiere apoyo': 'text-bg-danger',
   'Buen progreso': 'text-bg-success',
+  'Grupo de control': 'text-bg-dark',
 };
 
 /** Estados de dominio de un subtema (ver `SubtemaRendimientoDto.Estado`). */

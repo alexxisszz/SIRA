@@ -19,7 +19,8 @@ public class AdminQueryRepository(AppDbContext dbContext) : IAdminQueryRepositor
                 usuario.Activo,
                 alumno.Nombres,
                 alumno.Apellidos,
-                alumno.Grado))
+                alumno.Grado,
+                alumno.Grupo.ToString()))
             .OrderBy(dto => dto.Apellidos)
             .ThenBy(dto => dto.Nombres)
             .ToList();

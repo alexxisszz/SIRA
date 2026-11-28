@@ -1,4 +1,5 @@
 using MediatR;
+using SistemaRefuerzo.Domain.Enums;
 
 namespace SistemaRefuerzo.Application.Admin.Alumnos;
 
@@ -7,4 +8,5 @@ public record CrearAlumnoCommand(
     string Contrasena,
     string Nombres,
     string Apellidos,
-    string Grado) : IRequest<Guid>;
+    string Grado,
+    GrupoInvestigacion Grupo = GrupoInvestigacion.Experimental) : IRequest<Guid>;

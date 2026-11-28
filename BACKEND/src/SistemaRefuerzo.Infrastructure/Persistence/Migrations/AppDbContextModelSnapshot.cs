@@ -37,6 +37,13 @@ namespace SistemaRefuerzo.Infrastructure.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<string>("Grupo")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("Experimental");
+
                     b.Property<string>("Nombres")
                         .IsRequired()
                         .HasMaxLength(150)

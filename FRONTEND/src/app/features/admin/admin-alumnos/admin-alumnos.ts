@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { AdminService } from '../services/admin.service';
-import { AdminAlumno } from '../models/admin.model';
+import { AdminAlumno, GrupoInvestigacion } from '../models/admin.model';
 
 @Component({
   selector: 'app-admin-alumnos',
@@ -26,6 +26,7 @@ export class AdminAlumnos {
     nombres: ['', Validators.required],
     apellidos: ['', Validators.required],
     grado: ['', Validators.required],
+    grupo: ['Experimental' as GrupoInvestigacion, Validators.required],
   });
 
   constructor() {
@@ -46,7 +47,14 @@ export class AdminAlumnos {
   abrirCrear(): void {
     this.editando.set(null);
     this.error.set(null);
-    this.formulario.reset({ correoElectronico: '', contrasena: '', nombres: '', apellidos: '', grado: '' });
+    this.formulario.reset({
+      correoElectronico: '',
+      contrasena: '',
+      nombres: '',
+      apellidos: '',
+      grado: '',
+      grupo: 'Experimental',
+    });
     this.formulario.get('correoElectronico')!.enable();
     this.formulario.get('contrasena')!.setValidators(Validators.required);
     this.mostrarFormulario.set(true);
@@ -61,6 +69,7 @@ export class AdminAlumnos {
       nombres: alumno.nombres,
       apellidos: alumno.apellidos,
       grado: alumno.grado,
+      grupo: alumno.grupo,
     });
     this.formulario.get('correoElectronico')!.disable();
     this.formulario.get('contrasena')!.clearValidators();
@@ -84,6 +93,7 @@ export class AdminAlumnos {
           nombres: valores.nombres,
           apellidos: valores.apellidos,
           grado: valores.grado,
+          grupo: valores.grupo,
         })
       : this.adminService.crearAlumno({
           correoElectronico: valores.correoElectronico,
@@ -91,6 +101,7 @@ export class AdminAlumnos {
           nombres: valores.nombres,
           apellidos: valores.apellidos,
           grado: valores.grado,
+          grupo: valores.grupo,
         });
 
     operacion.subscribe({

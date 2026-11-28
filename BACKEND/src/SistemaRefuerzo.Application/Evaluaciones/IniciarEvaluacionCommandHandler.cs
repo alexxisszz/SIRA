@@ -29,7 +29,10 @@ public class IniciarEvaluacionCommandHandler(
         if (!await progresoTemaService.TemaDesbloqueadoAsync(tema, alumno.Id, cancellationToken))
             throw new ReglaDeNegocioException("Debes aprobar la prueba final del tema anterior para acceder a este tema.");
 
-        await ValidarRequisitoPrevioAsync(request, alumno.Id, cancellationToken);
+        if (alumno.EsGrupoControl)
+            await ValidarFlujoGrupoControlAsync(request, alumno.Id, cancellationToken);
+        else
+            await ValidarRequisitoPrevioAsync(request, alumno.Id, cancellationToken);
 
         var ultimaEvaluacion = await evaluacionRepository.ObtenerUltimaFinalizadaAsync(
             alumno.Id, tema.Id, request.Tipo, request.Nivel, cancellationToken);
@@ -74,6 +77,30 @@ public class IniciarEvaluacionCommandHandler(
             .SelectMany(g => g.OrderBy(_ => Guid.NewGuid()).Take(PreguntasPorIndicadorEnPruebaDeFicha))
             .OrderBy(_ => Guid.NewGuid())
             .Select(p => p.Id);
+
+    /// <summary>
+    /// El grupo de control no usa el sistema: solo rinde la prueba de entrada (pretest) y,
+    /// una vez completada esta, la prueba final (postest), sin pasar por los niveles.
+    /// </summary>
+    private async Task ValidarFlujoGrupoControlAsync(IniciarEvaluacionCommand request, Guid alumnoId, CancellationToken cancellationToken)
+    {
+        if (request.Tipo is not (TipoEvaluacion.Diagnostica or TipoEvaluacion.Final))
+            throw new ReglaDeNegocioException("Tu grupo solo rinde la prueba de entrada y la prueba final.");
+
+        // El pretest y el postest se rinden una sola vez.
+        var yaRendida = await evaluacionRepository.ObtenerUltimaFinalizadaAsync(
+            alumnoId, request.TemaId, request.Tipo, null, cancellationToken);
+        if (yaRendida is not null)
+            throw new ReglaDeNegocioException("Ya rendiste esta prueba.");
+
+        if (request.Tipo == TipoEvaluacion.Final)
+        {
+            var entrada = await evaluacionRepository.ObtenerUltimaFinalizadaAsync(
+                alumnoId, request.TemaId, TipoEvaluacion.Diagnostica, null, cancellationToken);
+            if (entrada is null)
+                throw new ReglaDeNegocioException("Debes completar la prueba de entrada antes de rendir la prueba final.");
+        }
+    }
 
     private async Task ValidarRequisitoPrevioAsync(IniciarEvaluacionCommand request, Guid alumnoId, CancellationToken cancellationToken)
     {

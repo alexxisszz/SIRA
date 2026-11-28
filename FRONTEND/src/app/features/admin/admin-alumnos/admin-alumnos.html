@@ -27,9 +27,16 @@
             <label class="form-label small">Apellidos</label>
             <input type="text" class="form-control" formControlName="apellidos" />
           </div>
-          <div class="col-12">
+          <div class="col-6">
             <label class="form-label small">Grado</label>
             <input type="text" class="form-control" formControlName="grado" />
+          </div>
+          <div class="col-6">
+            <label class="form-label small">Grupo de investigación</label>
+            <select class="form-select" formControlName="grupo">
+              <option value="Experimental">Experimental (usa el sistema)</option>
+              <option value="Control">Control (solo entrada y final)</option>
+            </select>
           </div>
         </div>
 
@@ -55,6 +62,7 @@
         <th>Alumno</th>
         <th>Correo</th>
         <th>Grado</th>
+        <th>Grupo</th>
         <th>Estado</th>
         <th></th>
       </tr>
@@ -65,6 +73,11 @@
           <td>{{ alumno.apellidos }}, {{ alumno.nombres }}</td>
           <td>{{ alumno.correoElectronico }}</td>
           <td>{{ alumno.grado }}</td>
+          <td>
+            <span class="badge" [class]="alumno.grupo === 'Control' ? 'text-bg-dark' : 'text-bg-primary'">
+              {{ alumno.grupo }}
+            </span>
+          </td>
           <td>
             <span class="badge" [class]="alumno.activo ? 'text-bg-success' : 'text-bg-secondary'">
               {{ alumno.activo ? 'Activo' : 'Inactivo' }}

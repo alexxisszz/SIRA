@@ -38,6 +38,7 @@ export interface EstadoTema {
   intermedioAprobado: boolean;
   avanzadoAprobado: boolean;
   finalAprobada: boolean;
+  finalRendida: boolean;
 }
 
 export const NIVELES_ORDENADOS = [NivelDesempeno.Basico, NivelDesempeno.Intermedio, NivelDesempeno.Avanzado];

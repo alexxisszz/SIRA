@@ -20,6 +20,7 @@ public class CrearAlumnoCommandHandler(
 
         var usuario = new Usuario(request.CorreoElectronico, passwordHasher.Hashear(request.Contrasena), Rol.Alumno);
         var alumno = new Alumno(usuario.Id, request.Nombres, request.Apellidos, request.Grado);
+        alumno.CambiarGrupo(request.Grupo);
 
         usuarioRepository.Agregar(usuario);
         alumnoRepository.Agregar(alumno);

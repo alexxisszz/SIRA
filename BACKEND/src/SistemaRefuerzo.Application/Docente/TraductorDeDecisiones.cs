@@ -27,17 +27,17 @@ public static class TraductorDeDecisiones
             {
                 "ReglaNivelBasico" => new DecisionSistemaDto(
                     "Asignación de nivel básico",
-                    $"El estudiante obtuvo {puntaje}/100 en \"{temaNombre}\", un puntaje bajo para este tema.",
+                    $"El estudiante obtuvo {NotaVigesimal.Formatear(puntaje)} en \"{temaNombre}\", un puntaje bajo para este tema.",
                     "Asignar ejercicios de nivel básico y reforzar los conceptos fundamentales."),
 
                 "ReglaNivelIntermedio" => new DecisionSistemaDto(
                     "Asignación de nivel intermedio",
-                    $"El estudiante obtuvo {puntaje}/100 en \"{temaNombre}\", un desempeño aceptable.",
+                    $"El estudiante obtuvo {NotaVigesimal.Formatear(puntaje)} en \"{temaNombre}\", un desempeño aceptable.",
                     "Asignar ejercicios de nivel intermedio para consolidar el tema."),
 
                 "ReglaNivelAvanzado" => new DecisionSistemaDto(
                     "Asignación de nivel avanzado",
-                    $"El estudiante obtuvo {puntaje}/100 en \"{temaNombre}\", un desempeño sobresaliente.",
+                    $"El estudiante obtuvo {NotaVigesimal.Formatear(puntaje)} en \"{temaNombre}\", un desempeño sobresaliente.",
                     "Habilitar ejercicios de nivel avanzado."),
 
                 "ReglaRefuerzoTeorico" => new DecisionSistemaDto(

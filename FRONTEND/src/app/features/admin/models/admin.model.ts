@@ -6,7 +6,10 @@ export interface AdminAlumno {
   nombres: string;
   apellidos: string;
   grado: string;
+  grupo: GrupoInvestigacion;
 }
+
+export type GrupoInvestigacion = 'Experimental' | 'Control';
 
 export interface AdminDocente {
   docenteId: string;

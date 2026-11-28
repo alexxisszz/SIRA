@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { forkJoin, of } from 'rxjs';
@@ -69,6 +69,7 @@ export class TemaDetalle {
   protected readonly teoriaAbierta = signal<NivelDesempeno | null>(null);
   protected readonly TipoEvaluacion = TipoEvaluacion;
   protected readonly pasos = PASOS_CONTENIDO;
+  protected readonly esControl = computed(() => this.perfil()?.grupo === 'Control');
 
   constructor() {
     forkJoin({

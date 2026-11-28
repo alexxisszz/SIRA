@@ -1,6 +1,6 @@
 import type { NivelDesempeno } from '../../alumno/models/recomendacion.model';
 
-export type EstadoAlumno = 'Sin evaluar' | 'En progreso' | 'Requiere apoyo' | 'Buen progreso';
+export type EstadoAlumno = 'Sin evaluar' | 'En progreso' | 'Requiere apoyo' | 'Buen progreso' | 'Grupo de control';
 
 export interface AlumnoResumen {
   alumnoId: string;

@@ -6,4 +6,5 @@ public record EstadoTemaDto(
     bool BasicoAprobado,
     bool IntermedioAprobado,
     bool AvanzadoAprobado,
-    bool FinalAprobada);
+    bool FinalAprobada,
+    bool FinalRendida);

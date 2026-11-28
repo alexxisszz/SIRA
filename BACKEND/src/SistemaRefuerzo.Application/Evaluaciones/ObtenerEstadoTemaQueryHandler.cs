@@ -34,12 +34,16 @@ public class ObtenerEstadoTemaQueryHandler(
         var finalAprobada = await progresoTemaService.EstaAprobadaAsync(
             alumno.Id, tema.Id, TipoEvaluacion.Final, null, ProgresoTemaService.PuntajeAprobacionFinal, cancellationToken);
 
+        var finalRendida = await evaluacionRepository.ObtenerUltimaFinalizadaAsync(
+            alumno.Id, tema.Id, TipoEvaluacion.Final, null, cancellationToken);
+
         return new EstadoTemaDto(
             temaDesbloqueado,
             diagnostico is not null,
             basicoAprobado,
             intermedioAprobado,
             avanzadoAprobado,
-            finalAprobada);
+            finalAprobada,
+            finalRendida is not null);
     }
 }

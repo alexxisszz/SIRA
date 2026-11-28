@@ -248,6 +248,7 @@ public class DocenteQueryRepository(AppDbContext dbContext) : IDocenteQueryRepos
 
     private const string EstadoSinEvaluar = "Sin evaluar";
     private const string EstadoRequiereApoyo = "Requiere apoyo";
+    private const string EstadoGrupoControl = "Grupo de control";
     private const string EstadoBuenProgreso = "Buen progreso";
     private const string EstadoEnProgreso = "En progreso";
     private const double AvancePorcentajeBuenProgreso = 66;
@@ -325,9 +326,13 @@ public class DocenteQueryRepository(AppDbContext dbContext) : IDocenteQueryRepos
             .DefaultIfEmpty(null)
             .Max();
 
-        var (estado, motivo) = DeterminarEstado(
-            evaluacionesDelAlumno.Count, fallosConsecutivosUltima, ultimoPuntaje,
-            nivelActual, nivelInicial, porcentajeAvance);
+        // El grupo de control no usa el sistema (solo entrada y final), por lo que no se le
+        // calcula "requiere apoyo" ni "en progreso": se identifica como grupo de control.
+        var (estado, motivo) = alumno.EsGrupoControl && evaluacionesDelAlumno.Count > 0
+            ? (EstadoGrupoControl, (string?)null)
+            : DeterminarEstado(
+                evaluacionesDelAlumno.Count, fallosConsecutivosUltima, ultimoPuntaje,
+                nivelActual, nivelInicial, porcentajeAvance);
 
         return new RendimientoInterno(
             alumno.Id, alumno.Nombres, alumno.Apellidos, puntajeEntrada, nivelInicial, nivelActual,
@@ -345,7 +350,7 @@ public class DocenteQueryRepository(AppDbContext dbContext) : IDocenteQueryRepos
             return (EstadoRequiereApoyo, $"{fallosConsecutivosUltima} fallos consecutivos en su última evaluación");
 
         if (ultimoPuntaje is int puntaje && puntaje < ProgresoTemaService.PuntajeAprobacionNivel)
-            return (EstadoRequiereApoyo, $"Bajo desempeño en su última evaluación ({puntaje}/100)");
+            return (EstadoRequiereApoyo, $"Bajo desempeño en su última evaluación ({NotaVigesimal.Formatear(puntaje)})");
 
         if (nivelActual is not null && nivelActual != NivelDesempeno.Avanzado
             && nivelActual == nivelInicial && porcentajeAvance < 50)

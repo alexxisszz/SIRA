@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import {
   AdminAlumno,
+  GrupoInvestigacion,
   AdminContenidoTeorico,
   AdminDocente,
   AdminPregunta,
@@ -31,11 +32,21 @@ export class AdminService {
     return this.http.get<AdminAlumno[]>(`${this.baseUrl}/alumnos`);
   }
 
-  crearAlumno(datos: { correoElectronico: string; contrasena: string; nombres: string; apellidos: string; grado: string }) {
+  crearAlumno(datos: {
+    correoElectronico: string;
+    contrasena: string;
+    nombres: string;
+    apellidos: string;
+    grado: string;
+    grupo: GrupoInvestigacion;
+  }) {
     return this.http.post<{ alumnoId: string }>(`${this.baseUrl}/alumnos`, datos);
   }
 
-  actualizarAlumno(alumnoId: string, datos: { nombres: string; apellidos: string; grado: string }): Observable<void> {
+  actualizarAlumno(
+    alumnoId: string,
+    datos: { nombres: string; apellidos: string; grado: string; grupo: GrupoInvestigacion },
+  ): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/alumnos/${alumnoId}`, datos);
   }
 
